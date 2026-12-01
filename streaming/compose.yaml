@@ -39,7 +39,7 @@ services:
       glance.description: Movies and TV
 
   wizarr:
-    image: ghcr.io/wizarrrr/wizarr:v2026.10.1@sha256:08f2c6de534ec7d36d39a4f55b7c5c379021ca881dc519c702aad0ddafbdc67a
+    image: ghcr.io/wizarrrr/wizarr:v2026.12.0@sha256:cb78c7c581229792c3534bd1a720b586aeb14347532a08d27888fe11610c623f
     restart: unless-stopped
     networks:
       - traefik
@@ -62,7 +62,7 @@ services:
       glance.description: Setup for Jellyfin
 
   navidrome:
-    image: deluan/navidrome:latest@sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52
+    image: deluan/navidrome:latest@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4
     user: 1000:1000
     networks:
       - traefik
