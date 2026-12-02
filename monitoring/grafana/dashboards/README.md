@@ -73,7 +73,7 @@ The intended navigation is:
   automatically.
 - [ ] Add backup freshness and backup size metrics for restic, Borg, or Komodo
   jobs.
-- [ ] Add SMART, ZFS, UPS/NUT, GPU, database, Redis, Jellyfin, and WireGuard
+- [ ] Add SMART, ZFS, UPS/NUT, GPU, database, Redis, Jellyfin, and Headscale
   exporters where they provide actionable data.
 - [ ] Decide which Proxmox metrics should remain in InfluxDB and whether any
   should also be exported to Prometheus for common dashboard variables.

@@ -49,4 +49,4 @@ WORKDIR /projects
 
 EXPOSE 6768/tcp
 
-CMD ["/opt/orca-server/bin/orca-ide", "serve", "--bind", "0.0.0.0", "--port", "6768", "--pairing-address", "10.44.0.2", "--no-pairing"]
+CMD ["/opt/orca-server/bin/orca-ide", "serve", "--bind", "0.0.0.0", "--port", "6768", "--pairing-address", "100.96.0.6", "--no-pairing"]

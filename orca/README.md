@@ -7,8 +7,8 @@ update them together after reviewing a new upstream release.
 
 ## Host preparation
 
-The default port binding and pairing address use `10.44.0.2`, matching the
-WireGuard-bound management services in this repository. Confirm that address
+The default port binding and pairing address use `100.96.0.6`, the Headscale
+address for the Applications VM. Confirm that address
 belongs to the Docker host. If it differs, set `ORCA_HOST_BIND_IP` and
 `ORCA_PAIRING_ADDRESS` in the Komodo Stack environment or a local ignored
 `.env` file. Keep the host firewall restricted to intended VPN clients.
@@ -36,10 +36,10 @@ docker compose exec orca /bin/bash -lc \
 
 Run this command in a trusted terminal and deliver the link only to the client
 being paired. For mobile pairing, add `--mobile`; the phone must still be able
-to reach the advertised address. This stack advertises its WireGuard address,
-so the phone needs WireGuard enabled. Orca Relay can provide off-network mobile
-access for desktop hosts, but support for Relay pairing from headless `orca
-serve` is still an [open upstream change](https://github.com/stablyai/orca/pull/22435)
+to reach the advertised address. This stack advertises its Headscale address,
+so the phone needs its Headscale-managed Tailscale client enabled. Orca Relay
+can provide off-network mobile access for desktop hosts, but headless `orca
+serve` support for Relay pairing is still an [open upstream change](https://github.com/stablyai/orca/pull/22435)
 and is not available in the pinned server release. Revoke a grant if its link
 or paired device is exposed. Do not route port 6768 through Traefik or forward
 it publicly.

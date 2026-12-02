@@ -10,8 +10,8 @@ services:
     environment:
       TZ: Europe/London
     ports:
-      - 10.44.0.2:8112:8112 # deluge web UI Port
-      - 10.44.0.2:58846:58846
+      - 100.96.0.6:8112:8112 # deluge web UI Port
+      - 100.96.0.6:58846:58846
       # - 6881:6881 # more deluge
     dns:
       - 1.1.1.1
@@ -42,13 +42,13 @@ services:
     depends_on:
       - vpn
     labels:
-      homelab.canonical-route: http://10.44.0.2:8112
+      homelab.canonical-route: http://100.96.0.6:8112
       glance.name: Deluge
       glance.id: deluge
       glance.category: Arr
       glance.icon: sh:deluge
       glance.description: Media Acquisition
-      glance.url: http://10.44.0.2:8112
+      glance.url: http://100.96.0.6:8112
 
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest@sha256:45117ba8439e2337a92ffe38a451a4dafc0be771754d05d88cdf102419d09646
@@ -185,7 +185,7 @@ services:
       TZ: Europe/London
       PORT: 11011
     ports:
-      - 10.44.0.2:11011:11011
+      - 100.96.0.6:11011:11011
     volumes:
       - /mnt/docker-data/mediarr/cleanuparr-config:/config
       - /mnt/nas/othermedia:/data

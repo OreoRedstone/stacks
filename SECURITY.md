@@ -54,7 +54,7 @@ verified.
 
 | Status | Finding | Location | Recommended fix |
 | --- | --- | --- | --- |
-| OPEN | Glance and InfluxDB publish host ports on the WireGuard address, and Deluge publishes its Web UI and daemon port there through Gluetun. | [`glance/compose.yaml:11-15`](glance/compose.yaml#L11-L15), [`monitoring/compose.yaml:54-67`](monitoring/compose.yaml#L54-L67), [`mediarr/compose.yaml:3-14`](mediarr/compose.yaml#L3-L14) | Confirm the WireGuard interface is the intended trust boundary, restrict it with host firewall rules, prefer private proxy/VPN access, and remove direct publication where unnecessary. Keep Deluge native authentication enabled. |
+| OPEN | Glance and InfluxDB publish host ports on the Headscale address, and Deluge publishes its Web UI and daemon port there through Gluetun. | [`glance/compose.yaml:11-15`](glance/compose.yaml#L11-L15), [`monitoring/compose.yaml:54-67`](monitoring/compose.yaml#L54-L67), [`mediarr/compose.yaml:3-14`](mediarr/compose.yaml#L3-L14) | Confirm the Headscale interface is the intended trust boundary, restrict it with host firewall rules, prefer private proxy/VPN access, and remove direct publication where unnecessary. Keep Deluge native authentication enabled. |
 | OPEN | Traefik’s edge port is published on all host interfaces, while no checked-in authentication middleware is attached to the Traefik service itself. | [`networking/compose.yaml:6-24`](networking/compose.yaml#L6-L24), [`networking/dynamic.yaml`](networking/dynamic.yaml) | Confirm upstream firewall and TLS/HTTP termination, expose only intended routes, and attach authentication per route where native authentication is insufficient. Keep an independent recovery path. |
 | OPEN | Publicly routed applications do not share one consistently documented access policy; some rely on native authentication and others may have no shared middleware label. | Routed labels across `actual-budget/`, `home-assistant/`, `immich/`, `mediarr/`, `monitoring/`, `nextcloud/`, `ntfy/`, `romm/`, `streaming/`, `vaultwarden/`, and `wiksite/` | Inventory every hostname, classify it as owner-only, household, guest, or public, then apply native auth, OIDC, or forward-auth deliberately. Test mobile apps, APIs, WebSockets, invitations, and break-glass access. |
 | OPEN | Authentication middleware references are inconsistent: Actual Budget references `authentik@docker`, while the checked-in file provider defines `auth` and points to an authentication hostname whose stack is not present in this repository. | [`actual-budget/compose.yaml:30-32`](actual-budget/compose.yaml#L30-L32), [`networking/dynamic.yaml:1-5`](networking/dynamic.yaml#L1-L5) | Choose the deployed identity provider, make the middleware name/provider explicit, verify the provider route and health independently, and test an emergency path before applying it to management services. |
@@ -82,7 +82,7 @@ verified.
 ## Validation checklist
 
 - [ ] Archived Tdarr secret is rotated/removed and Tdarr remains inactive until secured.
-- [ ] Public and WireGuard-bound port scans show only intentionally exposed services.
+- [ ] Public and Headscale-bound port scans show only intentionally exposed services.
 - [ ] Socket-proxy permissions and privileged operation are reviewed after consumer testing.
 - [ ] cAdvisor mounts and exporter privileges are reviewed.
 - [ ] Root services are migrated to dedicated unprivileged UIDs where supported.

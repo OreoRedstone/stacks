@@ -10,7 +10,7 @@ This is a static audit of the Arr cleanup repository and the adjacent stacks rep
 
 InfluxDB, Prometheus, cAdvisor, and blackbox-exporter have no healthchecks. The Proxmox dashboard can therefore appear empty without Compose or Komodo clearly reporting a failure.
 
-The existing Proxmox NIC issue also explains intermittent failures to `10.44.0.2:8086`.
+The existing Proxmox NIC issue also explains intermittent failures to `100.96.0.6:8086`.
 
 Recommended changes:
 

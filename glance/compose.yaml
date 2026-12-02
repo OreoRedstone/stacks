@@ -9,15 +9,15 @@ services:
     networks:
       - docker-socket-proxy
     ports:
-      - 10.44.0.2:80:8080
+      - 100.96.0.6:80:8080
     env_file: .env
     labels:
-      homelab.canonical-route: http://10.44.0.2
+      homelab.canonical-route: http://100.96.0.6
       glance.name: Glance
       glance.id: glance
       glance.category: Management
       glance.icon: sh:glance
-      glance.url: http://10.44.0.2
+      glance.url: http://100.96.0.6
       glance.description: Dashboard
 
 networks:

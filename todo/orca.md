@@ -26,18 +26,18 @@ Build a local Compose image from the official server archive using the pinned
 version and per-architecture checksums in [`../orca/Dockerfile`](../orca/Dockerfile).
 The image runs as non-root, persists the Orca home and project/worktree
 directories, and has no Docker socket mount. The Compose port is bound to the
-WireGuard host address and the runtime starts with pairing disabled so pairing
+Headscale host address and the runtime starts with pairing disabled so pairing
 tokens are not printed into container logs. See [`../orca/README.md`](../orca/README.md)
 for host preparation and pairing instructions.
 
-Keep the server on the existing private WireGuard network. The stack defaults
-to `10.44.0.2`, used by other WireGuard-bound management services in this
-repository; confirm that address is assigned to the Docker host. Do not add a
+Keep the server on the existing private Headscale network. The stack defaults
+to `100.96.0.6`, the Applications VM address used by other management services
+in this repository; confirm that address is assigned to the Docker host. Do not add a
 Traefik route or public port-forward. Treat each pairing link as a credential
 and revoke a client grant if it is exposed.
 
-Keep the server on the existing private WireGuard network. The repository
-already uses `10.44.0.2` for a WireGuard-bound management service; confirm that
+Keep the server on the existing private Headscale network. The repository
+already uses `100.96.0.6` for a Headscale-bound management service; confirm that
 this is the selected host before using it. Listen on a fixed port (`6768` is
 documented upstream), allow it only from intended VPN clients, and do not add a
 Traefik route or public port-forward. Use the reachable VPN address in pairing
@@ -49,7 +49,7 @@ is exposed.
 ### 1. Confirm host and access boundary
 
 - [ ] Select a dedicated Linux VM/host and confirm its CPU architecture,
-  storage, and WireGuard address.
+  storage, and Headscale address.
 - [ ] Decide which clients may pair and which agent providers are allowed.
 - [ ] Confirm the host firewall permits the Orca port only from the intended
   VPN range; verify there is no public forwarding.
@@ -89,7 +89,8 @@ is exposed.
 - [ ] Check that only intended VPN clients can connect; verify the port is not
   reachable through the public edge.
 - [ ] Test revoking a paired client and generating a replacement pairing link.
-- [ ] Mobile clients must use WireGuard for this direct-address deployment;
+- [ ] Mobile clients must use the Headscale-managed Tailscale network for this
+  direct-address deployment;
   Orca Relay pairing for headless `orca serve` is not yet supported in the
   pinned release ([upstream PR #22435](https://github.com/stablyai/orca/pull/22435)).
 - [ ] Confirm logs do not expose pairing tokens or provider credentials.
@@ -123,7 +124,7 @@ together after reviewing upstream releases.
 
 ## Decisions to record
 
-- Host/VM and WireGuard address: ____________________
+- Host/VM and Headscale address: ____________________
 - Allowed paired clients: ____________________
 - Agent CLIs/providers: ____________________
 - Project/worktree storage and backup: ____________________
