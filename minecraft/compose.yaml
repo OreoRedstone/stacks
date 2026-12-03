@@ -87,7 +87,7 @@ services:
       EULA: "TRUE"
       MOTD: Running %MODPACK_NAME% version %MODPACK_VERSION%
       TYPE: MODRINTH
-      MODRINTH_MODPACK: https://cloud.74services.net/public.php/dav/files/RiCrKS87AJs4dPj
+      MODRINTH_MODPACK: https://cloud.74services.net/public.php/dav/files/RiCrKS87AJs4dPj/?accept=zip
       INIT_MEMORY: 1G
       MAX_MEMORY: 6G
       OPS: oreoredstone
