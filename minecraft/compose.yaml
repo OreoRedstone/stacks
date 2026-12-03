@@ -81,7 +81,7 @@ services:
       glance.name: JujutsuCraft
       glance.category: Gaming
   tellus:
-    image: itzg/minecraft-server:2025.10.5-java17-alpine@sha256:ecc762c91690d3f5fbfd1051aa07f173025dcaccfbf201984ddf395c21a5264f
+    image: itzg/minecraft-server:2026.11.1-java25-alpine@sha256:71fe93c80dc411c290ca4fe26ba27b13e5343b5999843204e81498181a4a178b
     restart: unless-stopped
     environment:
       EULA: "TRUE"
