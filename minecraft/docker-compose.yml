@@ -9,7 +9,7 @@ services:
     ports:
       - 25565:25565
   lspace-atm8:
-    image: itzg/minecraft-server:java17@sha256:06fd1b2d75c0a52215612993ba613eb94913c4cd2959716548dbf52bd9079179
+    image: itzg/minecraft-server:java17@sha256:1fcadbeed161c2d3ede0893c39301055000264d39f8cb02f35b530cfc33e008e
     environment:
       EULA: "TRUE"
       TYPE: AUTO_CURSEFORGE
