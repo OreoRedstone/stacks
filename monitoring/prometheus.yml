@@ -35,6 +35,10 @@ scrape_configs:
           - immich2.hs.74services.net:9100
         labels:
           host: Immich2 VM
+      - targets:
+          - pbs.hs.74services.net:9100
+        labels:
+          host: PBS
 
   - job_name: traefik
     static_configs:

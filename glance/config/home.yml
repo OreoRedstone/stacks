@@ -7,6 +7,17 @@
         - type: calendar
           first-day-of-week: monday
 
+        - type: bookmarks
+          groups:
+            - title: Proxmox
+              links:
+                - title: Proxmox host1
+                  url: https://proxmox.hs.74services.net:8006
+                - title: Proxmox host2
+                  url: https://proxmox-backup.hs.74services.net:8006
+                - title: PBS
+                  url: https://pbs.hs.74services.net:8007
+
         - type: monitor
           cache: 1m
           title: Services
