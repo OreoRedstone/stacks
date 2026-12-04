@@ -1,6 +1,6 @@
 services:
   vpn:
-    image: qmcgaw/gluetun:latest@sha256:e524bca063181a11a56302669cb82b3e62217e379deeb5f52933ae2a8f80bf5b
+    image: qmcgaw/gluetun:latest@sha256:ebc2f52f2a7bd31fa48f37fb68be2bd56718280171e1a6b6393f1fb168afef5c
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
@@ -51,7 +51,7 @@ services:
       glance.url: http://applications.hs.74services.net:8112
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:latest@sha256:2806c9b763810589c42157730d547c293639e55c7610e9f5069314854639ec48
+    image: lscr.io/linuxserver/prowlarr:latest@sha256:5411875d60114c4cedeb0a681b531da790b22e1901d7b15563a742dccea6e628
     environment:
       PUID: 1000
       PGID: 1000
@@ -126,7 +126,7 @@ services:
       glance.url: https://radarr.74services.net
 
   lidarr:
-    image: lscr.io/linuxserver/lidarr:latest@sha256:c4285344c994b34e1ae7db8d57c1702dcfe88b8e10c98a0cdf0f74aba8b58b9c
+    image: lscr.io/linuxserver/lidarr:latest@sha256:3f8b3852b29be71c5cc3d070350d9993931323c96d0fadfbc64235794b3fc1af
     environment:
       PUID: 1000
       PGID: 1000
@@ -151,7 +151,7 @@ services:
       glance.url: https://lidarr.74services.net
       
   bazarr:
-    image: lscr.io/linuxserver/bazarr:latest@sha256:b3db4247d3afa0c68bc5aa311bedd67b1caf4b3eabc3a85577682970435d5013
+    image: lscr.io/linuxserver/bazarr:latest@sha256:77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6
     restart: unless-stopped
     environment:
       PUID: 1000
@@ -197,7 +197,7 @@ services:
       - sonarr
 
   seerr:
-    image: ghcr.io/seerr-team/seerr:develop@sha256:70c6e7c9119d1675b666cf2441f8a8e357cf34fe4a0a1dfd1126cc27d330109d
+    image: ghcr.io/seerr-team/seerr:develop@sha256:3e35eeae3737135852017f114de9279775c689a7469bf5e722828e186338e0ba
     init: true
     environment:
       LOG_LEVEL: info
@@ -227,7 +227,7 @@ services:
       glance.url: https://seerr.74services.net
 
   bindery:
-    image: ghcr.io/vavallee/bindery:latest@sha256:ef2f2c70c55fec187ac2a4834fa2820161dd7831503fc91e6b04f1e2e8f0d126
+    image: ghcr.io/vavallee/bindery:latest@sha256:b3aeb2859de6d4b1cb47a56aaba0b92ccc5493c22e8a8765a6efa50cc14db48e
     user: 1000:1000
     networks:
       - traefik
