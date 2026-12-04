@@ -12,12 +12,12 @@ services:
       - 100.96.0.6:80:8080
     env_file: .env
     labels:
-      homelab.canonical-route: http://100.96.0.6
+      homelab.canonical-route: http://applications.hs.74services.net
       glance.name: Glance
       glance.id: glance
       glance.category: Management
       glance.icon: sh:glance
-      glance.url: http://100.96.0.6
+      glance.url: http://applications.hs.74services.net
       glance.description: Dashboard
 
 networks:

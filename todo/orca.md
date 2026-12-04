@@ -30,19 +30,19 @@ Headscale host address and the runtime starts with pairing disabled so pairing
 tokens are not printed into container logs. See [`../orca/README.md`](../orca/README.md)
 for host preparation and pairing instructions.
 
-Keep the server on the existing private Headscale network. The stack defaults
-to `100.96.0.6`, the Applications VM address used by other management services
-in this repository; confirm that address is assigned to the Docker host. Do not add a
-Traefik route or public port-forward. Treat each pairing link as a credential
-and revoke a client grant if it is exposed.
+Keep the server on the existing private Headscale network. The stack binds to
+`100.96.0.6` and advertises `applications.hs.74services.net`; confirm the IP is
+assigned to the Docker host and the MagicDNS name resolves for clients. Do not
+add a Traefik route or public port-forward. Treat each pairing link as a
+credential and revoke a client grant if it is exposed.
 
 Keep the server on the existing private Headscale network. The repository
-already uses `100.96.0.6` for a Headscale-bound management service; confirm that
-this is the selected host before using it. Listen on a fixed port (`6768` is
-documented upstream), allow it only from intended VPN clients, and do not add a
-Traefik route or public port-forward. Use the reachable VPN address in pairing
-links. Treat each pairing link as a credential and revoke a client grant if it
-is exposed.
+already uses `applications.hs.74services.net` for a Headscale-bound management
+service; confirm it resolves to the selected host before using it. Listen on a
+fixed port (`6768` is documented upstream), allow it only from intended VPN
+clients, and do not add a Traefik route or public port-forward. Use the
+reachable Headscale MagicDNS name in pairing links. Treat each pairing link as
+a credential and revoke a client grant if it is exposed.
 
 ## Implementation checklist
 

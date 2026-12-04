@@ -42,13 +42,13 @@ services:
     depends_on:
       - vpn
     labels:
-      homelab.canonical-route: http://100.96.0.6:8112
+      homelab.canonical-route: http://applications.hs.74services.net:8112
       glance.name: Deluge
       glance.id: deluge
       glance.category: Arr
       glance.icon: sh:deluge
       glance.description: Media Acquisition
-      glance.url: http://100.96.0.6:8112
+      glance.url: http://applications.hs.74services.net:8112
 
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest@sha256:2806c9b763810589c42157730d547c293639e55c7610e9f5069314854639ec48

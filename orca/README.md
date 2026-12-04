@@ -7,11 +7,12 @@ update them together after reviewing a new upstream release.
 
 ## Host preparation
 
-The default port binding and pairing address use `100.96.0.6`, the Headscale
-address for the Applications VM. Confirm that address
-belongs to the Docker host. If it differs, set `ORCA_HOST_BIND_IP` and
-`ORCA_PAIRING_ADDRESS` in the Komodo Stack environment or a local ignored
-`.env` file. Keep the host firewall restricted to intended VPN clients.
+The default port binding uses `100.96.0.6`, the Headscale address for the
+Applications VM; the pairing link advertises
+`applications.hs.74services.net`. If the Docker host address differs, set
+`ORCA_HOST_BIND_IP` and `ORCA_PAIRING_ADDRESS` separately in the Komodo Stack
+environment or a local ignored `.env` file. Keep the host firewall restricted
+to intended VPN clients.
 
 Create the persistent directories and make them writable by the container's
 UID/GID `1000:1000` before the first start:
@@ -36,8 +37,8 @@ docker compose exec orca /bin/bash -lc \
 
 Run this command in a trusted terminal and deliver the link only to the client
 being paired. For mobile pairing, add `--mobile`; the phone must still be able
-to reach the advertised address. This stack advertises its Headscale address,
-so the phone needs its Headscale-managed Tailscale client enabled. Orca Relay
+to reach the advertised address. This stack advertises its Headscale MagicDNS
+name, so the phone needs its Headscale-managed Tailscale client enabled. Orca Relay
 can provide off-network mobile access for desktop hosts, but headless `orca
 serve` support for Relay pairing is still an [open upstream change](https://github.com/stablyai/orca/pull/22435)
 and is not available in the pinned server release. Revoke a grant if its link

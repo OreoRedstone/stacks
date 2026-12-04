@@ -11,7 +11,7 @@ services:
     user: "1000:1000"
     working_dir: /projects
     environment:
-      ORCA_PAIRING_ADDRESS: ${ORCA_PAIRING_ADDRESS:-100.96.0.6}
+      ORCA_PAIRING_ADDRESS: ${ORCA_PAIRING_ADDRESS:-applications.hs.74services.net}
     command:
       - /opt/orca-server/bin/orca-ide
       - serve
@@ -20,7 +20,7 @@ services:
       - --port
       - "6768"
       - --pairing-address
-      - ${ORCA_PAIRING_ADDRESS:-100.96.0.6}
+      - ${ORCA_PAIRING_ADDRESS:-applications.hs.74services.net}
       - --no-pairing
     volumes:
       - /mnt/docker-data/orca/home:/home/orca
