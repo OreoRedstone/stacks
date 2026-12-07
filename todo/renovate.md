@@ -29,9 +29,9 @@ Reference: https://docs.renovatebot.com/modules/platform/github/
 
 ### Forgejo — preferred self-hosted option
 
-- [ ] Choose a hostname, for example `git.74services.net`.
+- [ ] Use the Applications VM MagicDNS hostname: `applications.hs.74services.net`.
 - [ ] Deploy Forgejo with persistent storage.
-- [ ] Put Forgejo behind Traefik and HTTPS.
+- [ ] Keep the web and SSH ports bound only to the Applications VM's Headscale IP; the private Tailscale network encrypts both connections.
 - [ ] Disable open registration.
 - [ ] Enable MFA for administrators.
 - [ ] Configure backups for repositories, database, attachments, and configuration.
@@ -41,7 +41,7 @@ Reference: https://docs.renovatebot.com/modules/platform/github/
 - [ ] Migrate this repository and verify branches, tags, and rewritten history.
 - [ ] Update the local Git remote and Komodo repository source.
 - [ ] Set `RENOVATE_PLATFORM=forgejo`.
-- [ ] Set `RENOVATE_ENDPOINT=https://git.74services.net/api/v1`.
+- [ ] Set `RENOVATE_ENDPOINT=http://applications.hs.74services.net:3000/api/v1`.
 - [ ] Change `RENOVATE_REPOSITORIES` to the Forgejo owner/repository name.
 - [ ] Store the bot token in Komodo as `RENOVATE_TOKEN`.
 - [ ] Run Renovate manually and confirm it creates a test pull request.
