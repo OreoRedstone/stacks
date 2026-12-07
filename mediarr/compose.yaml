@@ -191,6 +191,13 @@ services:
       - /mnt/nas/othermedia:/data
     networks:
       - arr
+    labels:
+      glance.name: Cleanuparr
+      glance.id: cleanuparr
+      glance.category: Arr
+      glance.icon: sh:cleanuparr
+      glance.description: Media Cleanup
+      glance.url: http://applications.hs.74services.net:11011
     depends_on:
       - vpn
       - radarr
