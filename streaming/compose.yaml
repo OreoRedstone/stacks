@@ -1,4 +1,16 @@
 services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.59.0@sha256:159db8c7967f7443f7f4b73fe0382e31cbdc27727641d9867d246c71685ad0e5
+    restart: unless-stopped
+    environment:
+      MEILI_ENV: production
+      MEILI_MASTER_KEY: ${MEILISEARCH_MASTER_KEY:?Set MEILISEARCH_MASTER_KEY in Komodo}
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - /mnt/docker-data/streaming/meilisearch-data:/meili_data
+    networks:
+      - search
+
   jellyfin:
     image: jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771
     user: 1000:1000
@@ -18,6 +30,7 @@ services:
     networks:
       - traefik
       - monitoring
+      - search
     restart: unless-stopped
     environment:
       - JELLYFIN_PublishedServerUrl=https://stream.74services.net
@@ -109,6 +122,8 @@ services:
       glance.description: Book Library
 
 networks:
+  search:
+    internal: true
   traefik:
     external: true
   monitoring:
