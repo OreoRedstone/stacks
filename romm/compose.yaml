@@ -1,6 +1,6 @@
 services:
   app:
-    image: rommapp/romm:latest@sha256:3512f2ca455782f90247271bed23116e6bc675bc74e379be2c41696e607ab11e
+    image: rommapp/romm:latest@sha256:2a25d29b01e74189b6d64565a9a71ca4c5bd578a2acf45abdc13477599da7076
     restart: unless-stopped
     environment:
       DB_HOST: db
@@ -38,7 +38,7 @@ services:
       glance.url: https://romm.74services.net
       glance.description: ROM Management System
   db:
-    image: mariadb:latest@sha256:349b42626b076146b4fa15571fccc5293fe03ed4cfcdf7ad8bb49ba13ec77585
+    image: mariadb:latest@sha256:396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c
     restart: unless-stopped
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
