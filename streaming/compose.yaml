@@ -75,6 +75,30 @@ services:
       glance.url: https://wizarr.74services.net
       glance.description: Setup for Jellyfin
 
+  aurral:
+    image: ghcr.io/lklynet/aurral:3.3.0@sha256:8804166fbf0131594d357c0474794d2428100dc9e5055d026bbc7c90e2343c32
+    restart: unless-stopped
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Europe/London
+    ports:
+      - "100.96.0.6:3001:3001"
+    volumes:
+      - type: bind
+        source: /mnt/docker-data/streaming/aurral-config
+        target: /config
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/nas/othermedia/media/aurral
+        target: /data
+        bind:
+          create_host_path: false
+      - /mnt/nas/othermedia/media/music:/music:ro
+    networks:
+      - default
+
   navidrome:
     image: deluan/navidrome:latest@sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52
     user: 1000:1000
@@ -87,6 +111,12 @@ services:
     volumes:
       - /mnt/docker-data/streaming/navidrome-data:/data
       - /mnt/nas/othermedia/media/music:/music:ro
+      - type: bind
+        source: /mnt/nas/othermedia/media/aurral
+        target: /aurral
+        read_only: true
+        bind:
+          create_host_path: false
     labels:
       traefik.enable: true
       traefik.http.routers.navidrome.rule: Host(`music.74services.net`)
@@ -123,6 +153,7 @@ services:
       glance.description: Book Library
 
 networks:
+  default: {}
   search:
     internal: true
   traefik:
