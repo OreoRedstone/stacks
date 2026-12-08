@@ -37,6 +37,25 @@ from the admin interface. SSH clone URLs use port `2222`.
 Back up `/mnt/docker-data/forgejo` as a unit. It contains the SQLite database,
 repositories, configuration, attachments, and Git LFS objects.
 
+## Jellyfin plugin manifest
+
+The `forgejo-plugin-read` Docker network connects the Jellyfin server to
+Forgejo without routing through Tailnet. Deploy Forgejo first so it creates
+the network, then deploy the streaming stack. In Forgejo, create or select a
+dedicated plugin repository, make only that repository public, and keep its
+manifest and referenced plugin archives readable without authentication.
+Use a public organization for the repository or ensure its owner's profile is
+public; Forgejo can hide a public repository owned by a limited-visibility
+user from anonymous visitors.
+Jellyfin can use a raw-file URL such as
+`http://applications.hs.74services.net:3000/<owner>/<repo>/raw/branch/main/manifest.json`.
+
+Forgejo's `REQUIRE_SIGNIN_VIEW` setting is instance-wide, so it is disabled to
+allow anonymous reads of public repositories. Repository registration stays
+disabled and new repositories still default to private. Anyone who can reach
+Forgejo on Tailnet can read any repository marked public; keep other
+repositories private and review the public repository list.
+
 ## Actions runner
 
 Create a repository-scoped runner in the repository's **Settings → Actions →

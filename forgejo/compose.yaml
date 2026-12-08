@@ -22,7 +22,7 @@ services:
       USER_GID: "1000"
       FORGEJO__security__INSTALL_LOCK: "true"
       FORGEJO__service__DISABLE_REGISTRATION: "true"
-      FORGEJO__service__REQUIRE_SIGNIN_VIEW: "true"
+      FORGEJO__service__REQUIRE_SIGNIN_VIEW: "false"
       FORGEJO__repository__DEFAULT_PRIVATE: private
       FORGEJO__server__DOMAIN: applications.hs.74services.net
       FORGEJO__server__ROOT_URL: http://applications.hs.74services.net:3000/
@@ -36,6 +36,9 @@ services:
       - /etc/localtime:/etc/localtime:ro
     networks:
       forgejo-actions:
+        aliases:
+          - applications.hs.74services.net
+      forgejo-plugin-read:
         aliases:
           - applications.hs.74services.net
     ports:
@@ -55,3 +58,5 @@ services:
 networks:
   forgejo-actions:
     name: forgejo-actions
+  forgejo-plugin-read:
+    name: forgejo-plugin-read
