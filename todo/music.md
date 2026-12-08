@@ -5,22 +5,25 @@ setup are pending. This document is the rollout and recovery runbook.
 
 ## Goal and scope
 
-Import Spotify playlists into the existing Navidrome library experience, reusing
-Lidarr files and optionally fetching missing tracks. Continue listening through
-Tempus at `https://music.74services.net`.
+Import Spotify playlists with Aurral, reusing Lidarr files and optionally fetching
+missing tracks. Tempus connects directly to Aurral at
+`https://music.74services.net`. Navidrome remains available inside the streaming
+stack as a fallback, without a public route or a published host port.
 
 Changes reach:
 
-- `streaming/compose.yaml`: add Aurral and one read-only Navidrome mount.
+- `streaming/compose.yaml`: add Aurral, its public route and one read-only
+  Navidrome mount; remove Navidrome's route and Traefik network membership.
 - Komodo: deploy the changed services after host preparation and backup.
 - Host storage: create Aurral configuration and music directories.
 - Aurral UI: local admin, existing library, Spotify import and download sources.
 - Navidrome UI: add the Aurral library and check playlist import ownership.
-- Tempus: refresh its library and verify imported playlists and offline playback.
+- Tempus: add a fresh Aurral server connection and verify playlists and offline playback.
 
 Keep Lidarr's configuration, artist monitoring, quality upgrades and files as
 they are. No changes are required to `mediarr/compose.yaml`, networking, dashboard
-configuration, application exports or tests. There is no existing music project
+configuration files, application exports or tests. Dashboard labels move from
+Navidrome to Aurral with the public route. There was no existing music project
 plan in `todo/`; this document is the project plan.
 
 ## Existing configuration
@@ -30,7 +33,7 @@ plan in `todo/`; this document is the project plan.
 | Lidarr | `/mnt/nas/othermedia:/data`, UID/GID `1000:1000` |
 | Navidrome | `/mnt/nas/othermedia/media/music:/music:ro`, UID/GID `1000:1000` |
 | Navidrome database | `/mnt/docker-data/streaming/navidrome-data:/data` |
-| Public playback | Traefik routes `music.74services.net` to Navidrome |
+| Public playback | Traefik routes `music.74services.net` to Aurral on port 3001 |
 
 Confirm Lidarr's actual root folder in its UI before deployment; the Compose
 file only proves the parent mount. These paths are case-sensitive. Jellyfin's
@@ -38,8 +41,9 @@ separate `/mnt/nas/media/Music` mount is not the Navidrome music library.
 
 ## Implemented Compose configuration
 
-`streaming/compose.yaml` now includes this service (the actual file also disables
-automatic host-directory creation for the new writable mounts):
+`streaming/compose.yaml` is the deployment source of truth. It includes the service
+below; the actual file also disables automatic host-directory creation for the new
+writable mounts and includes the Traefik and dashboard labels:
 
 ```yaml
   aurral:
@@ -57,6 +61,7 @@ automatic host-directory creation for the new writable mounts):
       - /mnt/nas/othermedia/media/music:/music:ro
     networks:
       - default
+      - traefik
 ```
 
 The default network is explicitly declared under the top-level `networks`:
@@ -65,8 +70,9 @@ The default network is explicitly declared under the top-level `networks`:
   default: {}
 ```
 
-Aurral uses its own bridge for outbound access and is not attached to `traefik`,
-`search`, `monitoring` or `forgejo-plugin-read`. It needs outbound access for
+Aurral joins `traefik` for the public route and the stack's default bridge for
+internal access to Navidrome at `http://navidrome:4533`. Navidrome joins only the
+default bridge and explicitly disables Traefik discovery. Aurral needs outbound access for
 Spotify, metadata and configured download sources. No host, device or Docker
 socket access is required. Use upstream's documented PUID/PGID mechanism; verify
 the effective worker identity and resulting file ownership during rollout.
@@ -100,16 +106,20 @@ if it does not, plan a backed-up version upgrade separately.
   Deluge. The Headscale interface must be up before the container starts; its
   ACLs and the host firewall must allow intended clients to reach TCP 3001.
 - Create a local Aurral administrator with a unique password. Keep local-network
-  auto-login off. Complete initial account creation before widening access.
+  auto-login off. Before the first deployment, temporarily disable the existing
+  music route at the VPS ingress, initialise Aurral through Headscale, then restore
+  ingress. This prevents public access to first-run account creation.
+- `https://music.74services.net` now routes to Aurral's port 3001 through Traefik.
+  TLS continues terminating at the existing VPS proxy; no new DNS record is needed.
+  Use Aurral's native authentication so Subsonic clients can authenticate without
+  an interactive proxy login. Verify the VPS forwards the original HTTPS scheme.
 - Spotify imports currently use an interactive connection in Aurral. Follow the
   supported Spotify connection flow for the selected release; verify the browser
-  callback works from the Headscale URL before relying on it. If it requires a stable
-  HTTPS origin, add an owner-only route as a separate networking change using
-  `todo/authentication.md`; do not expose an uninitialised instance.
+  callback works from `https://music.74services.net` before relying on it.
 - Keep Spotify credentials/tokens and download-client keys in Aurral's persistent
   settings, outside Git. Treat backups of `/config` as secret-bearing.
-- A public hostname, DNS record, VPS proxy rule and shared authentication changes
-  are not required for the initial trial. Native playback stays on Navidrome.
+- The existing VPS upstream must forward by hostname to Traefik. If it points
+  directly to Navidrome, change that upstream to Traefik during the cutover.
 
 ## Setup and playlist import
 
@@ -134,6 +144,10 @@ if it does not, plan a backed-up version upgrade separately.
    Spotify's current integration returns track details for owned or collaborative
    playlists; copy another user's playlist into your own account first if needed.
 7. Check the matching report and resulting playlist in Navidrome and Tempus.
+   Access Navidrome internally through `http://navidrome:4533` from the stack.
+   In Tempus, add Aurral as a fresh Subsonic server using
+   `https://music.74services.net` and your local Aurral credentials. Navidrome
+   credentials and cached song IDs do not transfer, despite the reused hostname.
    Compare track count, order and recording versions against Spotify.
 8. Configure a missing-track source only after the existing-file trial succeeds.
    Aurral includes yt-dlp, which needs no additional container; it obtains audio
@@ -159,14 +173,18 @@ without an API connection or a network connection to Lidarr.
   required Komodo variables available; do not print the rendered environment.
 - [ ] Confirm the selected image's health check, if provided, and check startup
   logs for errors without sharing tokens. Add no speculative health endpoint.
-- [ ] Aurral's port is bound only to `100.96.0.6` and has no Traefik route;
-  intended Headscale clients can open `http://applications.hs.74services.net:3001`.
+- [ ] Aurral's host port is bound only to `100.96.0.6`; intended Headscale clients
+  can open `http://applications.hs.74services.net:3001`.
+- [ ] `https://music.74services.net` serves Aurral, including its `/rest` API;
+  unauthenticated clients cannot browse or stream the library.
+- [ ] Navidrome has no Traefik route, Traefik network membership or host port.
 - [ ] Aurral storage checks pass; `/music` is read-only and new files belong to
   UID/GID `1000:1000`. Navidrome can read new tracks without broader permissions.
 - [ ] Existing Navidrome users, favourites, playlists and playback still work.
 - [ ] Imported playlist count, track order and versions match the test playlist;
   missing and unmatched tracks are understood rather than silently accepted.
-- [ ] Tempus streams the playlist, downloads it for offline use and plays offline.
+- [ ] Tempus authenticates to Aurral, streams the playlist, downloads it for
+  offline use and plays offline. Existing Navidrome cache is kept separate.
 - [ ] Restarting Aurral retains its settings, Spotify connection and playlists.
 - [ ] If scheduled sync is enabled, add/remove one Spotify entry and verify the
   playlist updates while removed audio files remain on disk.
@@ -185,7 +203,11 @@ alongside the music folder and its playlist files. Continue existing Lidarr and
 Navidrome backups. Keep a pre-upgrade Aurral database copy with the matching image
 reference; do not run an older image against a migrated database blindly.
 
-To roll back the trial, stop Aurral, remove its service and the new Navidrome mount,
+To roll back the trial, restore Navidrome's `traefik` network membership and
+`music.74services.net` router/dashboard labels from the pre-cutover revision,
+remove Aurral's route, and redeploy both services together. Switch Tempus back to
+its original Navidrome account and resync. To remove the integration too,
+stop Aurral, remove its service and the new Navidrome mount,
 remove only the added Aurral library in Navidrome, and recreate Navidrome with its
 original Compose configuration. Manually remove imported trial playlists if they
 remain. Keep the new host directories for recovery; do not delete persistent

@@ -98,12 +98,25 @@ services:
       - /mnt/nas/othermedia/media/music:/music:ro
     networks:
       - default
+      - traefik
+    labels:
+      traefik.enable: true
+      traefik.docker.network: traefik
+      traefik.http.routers.aurral.rule: Host(`music.74services.net`)
+      traefik.http.routers.aurral.service: aurral
+      traefik.http.services.aurral.loadbalancer.server.port: 3001
+      homelab.canonical-route: https://music.74services.net
+      glance.name: Aurral
+      glance.id: aurral
+      glance.category: Media
+      glance.url: https://music.74services.net
+      glance.description: Music Streaming and Playlists
 
   navidrome:
     image: deluan/navidrome:latest@sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52
     user: 1000:1000
     networks:
-      - traefik
+      - default
     restart: unless-stopped
     # environment:
       # Optional: put your config options customization here. Examples:
@@ -118,15 +131,7 @@ services:
         bind:
           create_host_path: false
     labels:
-      traefik.enable: true
-      traefik.http.routers.navidrome.rule: Host(`music.74services.net`)
-      homelab.canonical-route: https://music.74services.net
-      glance.name: Navidrome
-      glance.id: navidrome
-      glance.category: Media
-      glance.icon: sh:navidrome
-      glance.url: https://music.74services.net
-      glance.description: Music Streaming
+      traefik.enable: false
 
   kavita:
     image: jvmilazz0/kavita:latest@sha256:31181a32f0dda73cae68721867028a7253d57881b58bea5754cd9e578e75421a
