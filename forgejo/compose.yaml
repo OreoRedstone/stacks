@@ -1,22 +1,17 @@
 services:
-  docker-in-docker:
-    image: docker:29.1.3-dind
-    privileged: true
-    command: ["dockerd", "-H", "tcp://0.0.0.0:2375", "--tls=false"]
-    restart: unless-stopped
-
   runner:
     image: data.forgejo.org/forgejo/runner:13.0.0
     restart: unless-stopped
-    depends_on:
-      - docker-in-docker
-      - forgejo
-    environment:
-      DOCKER_HOST: tcp://docker-in-docker:2375
+    depends_on: [forgejo]
     user: "1000:1000"
+    group_add:
+      - "${DOCKER_GID:?Set DOCKER_GID to the host Docker socket group ID}"
     volumes:
       - /mnt/docker-data/forgejo-runner:/data
+      # The runner creates job containers; container.docker_host keeps this socket out of jobs.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
     command: ["forgejo-runner", "daemon", "--config", "/data/runner-config.yml"]
+    networks: [forgejo-actions]
 
   forgejo:
     image: codeberg.org/forgejo/forgejo:17.0.2-rootless@sha256:39362ab93a94c0c9b8b330d2a877ddbb3f02fa8c0cba1b8d686d437b39f36a04
@@ -39,6 +34,10 @@ services:
     volumes:
       - /mnt/docker-data/forgejo:/var/lib/gitea
       - /etc/localtime:/etc/localtime:ro
+    networks:
+      forgejo-actions:
+        aliases:
+          - applications.hs.74services.net
     ports:
       - 100.96.0.6:3000:3000
       - 100.96.0.6:2222:2222
@@ -52,3 +51,7 @@ services:
       glance.category: Management
       glance.url: http://applications.hs.74services.net:3000
       glance.description: Private Git Hosting
+
+networks:
+  forgejo-actions:
+    name: forgejo-actions
