@@ -188,7 +188,8 @@ configured shares; choosing files to share is a separate decision.
      from the Soulseek account. Do not use the upstream default password.
    - `SLSKD_API_KEY`: a random 16–255 character key; a 64-character hex value is
      suitable. Supply only the key, without a role prefix. Compose grants it
-     `ReadWrite` access for Aurral. Enter the same raw key in Aurral.
+     the `Administrator` role required for Aurral's slskd download integration.
+     Enter the same raw key in Aurral.
 3. In Gluetun's existing private `mediarr/.env` configuration, append `5030` to
    `FIREWALL_INPUT_PORTS`, preserving every existing entry. If unset, allow
    `8112,58846,9696,8191,5030` for the existing co-located applications and slskd.
