@@ -1,0 +1,55 @@
+x-horizon-image: &horizon-image
+  image: horizon-local:95d29a89cb5b
+  build:
+    context: https://github.com/Thysrael/Horizon.git#95d29a89cb5b988e5df5e39f5a3321dc57c4d290
+
+services:
+  horizon:
+    <<: *horizon-image
+    profiles: [jobs]
+    restart: "no"
+    environment:
+      TZ: Europe/London
+      HORIZON_CHATGPT_AUTH_DIR: /auth
+    volumes:
+      - ./analysis.md:/app/profiles/tech-news/analysis.md:ro
+      - type: bind
+        source: /mnt/docker-data/horizon/data
+        target: /app/data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/docker-data/horizon/chatgpt
+        target: /auth
+        bind:
+          create_host_path: false
+    command: ["--hours", "24"]
+    labels:
+      traefik.enable: false
+      glance.parent: horizon
+
+  reader:
+    <<: *horizon-image
+    restart: unless-stopped
+    entrypoint: [/app/.venv/bin/python, /reader.py]
+    ports:
+      - "100.96.0.6:8091:8080"
+    volumes:
+      - ./reader.py:/reader.py:ro
+      - type: bind
+        source: /mnt/docker-data/horizon/data/summaries
+        target: /reports
+        read_only: true
+        bind:
+          create_host_path: false
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    labels:
+      traefik.enable: false
+      homelab.canonical-route: http://applications.hs.74services.net:8091
+      glance.name: Horizon
+      glance.id: horizon
+      glance.category: Management
+      glance.icon: sh:rss
+      glance.url: http://applications.hs.74services.net:8091
+      glance.description: Personal Tech Briefings
