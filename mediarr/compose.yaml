@@ -12,13 +12,15 @@ services:
     ports:
       - 100.96.0.6:8112:8112 # deluge web UI Port
       - 100.96.0.6:58846:58846
+      - "100.96.0.6:5030:5030" # slskd web UI and API
       # - 6881:6881 # more deluge
     dns:
       - 1.1.1.1
     #   - 9.9.9.9
     networks:
-      - traefik
-      - arr
+      traefik: {}
+      slskd: {}
+      arr: {}
     labels:
       traefik.enable: true
       traefik.http.routers.prowlarr.rule: Host(`prowlarr.74services.net`)
@@ -27,6 +29,44 @@ services:
       glance.parent: deluge
       glance.name: Gluetun
       glance.category: Arr
+
+  slskd:
+    image: slskd/slskd:0.26.2@sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843
+    user: 1000:1000
+    restart: unless-stopped
+    network_mode: 'service:vpn'
+    depends_on:
+      vpn:
+        condition: service_healthy
+    environment:
+      TZ: Europe/London
+      SLSKD_SLSK_USERNAME: ${SLSKD_SLSK_USERNAME:?Set SLSKD_SLSK_USERNAME in Komodo}
+      SLSKD_SLSK_PASSWORD: ${SLSKD_SLSK_PASSWORD:?Set SLSKD_SLSK_PASSWORD in Komodo}
+      SLSKD_USERNAME: ${SLSKD_USERNAME:?Set SLSKD_USERNAME in Komodo}
+      SLSKD_PASSWORD: ${SLSKD_PASSWORD:?Set SLSKD_PASSWORD in Komodo}
+      SLSKD_API_KEY: "role=ReadWrite;${SLSKD_API_KEY:?Set SLSKD_API_KEY in Komodo}"
+      SLSKD_DOWNLOADS_DIR: /downloads/slskd/complete
+      SLSKD_INCOMPLETE_DIR: /downloads/slskd/incomplete
+    volumes:
+      - type: bind
+        source: /mnt/docker-data/mediarr/slskd-config
+        target: /app
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/nas/othermedia/downloads/slskd
+        target: /downloads/slskd
+        bind:
+          create_host_path: false
+    labels:
+      traefik.enable: false
+      homelab.canonical-route: http://applications.hs.74services.net:5030
+      glance.name: slskd
+      glance.id: slskd
+      glance.category: Arr
+      glance.icon: sh:slskd
+      glance.description: Soulseek Downloads for Aurral
+      glance.url: http://applications.hs.74services.net:5030
 
   deluge:
     image: lscr.io/linuxserver/deluge:latest@sha256:52314116ba684ae5cdcbd380758be2a5f7cc866b4235f44ba7af8ff7c35c42b7
@@ -338,6 +378,8 @@ services:
       - monitoring
 
 networks:
+  slskd:
+    name: slskd
   traefik:
     external: true
   arr:

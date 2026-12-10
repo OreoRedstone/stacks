@@ -1,6 +1,6 @@
 # Spotify playlists with Aurral
 
-Status: Compose integration implemented, 2026-12-08. Deployment and application
+Status: Aurral and slskd Compose integration implemented, 2026-12-10. Deployment and application
 setup are pending. This document is the rollout and recovery runbook.
 
 ## Goal and scope
@@ -13,7 +13,10 @@ stack as a fallback, without a public route or a published host port.
 Changes reach:
 
 - `streaming/compose.yaml`: add Aurral, its public route and one read-only
-  Navidrome mount; remove Navidrome's route and Traefik network membership.
+  Navidrome mount; remove Navidrome's route and Traefik network membership;
+  mount slskd downloads in Aurral.
+- `mediarr/compose.yaml`: run slskd through Gluetun, with a private UI/API and
+  persistent configuration and downloads.
 - Komodo: deploy the changed services after host preparation and backup.
 - Host storage: create Aurral configuration and music directories.
 - Aurral UI: local admin, existing library, Spotify import and download sources.
@@ -21,7 +24,7 @@ Changes reach:
 - Tempus: add a fresh Aurral server connection and verify playlists and offline playback.
 
 Keep Lidarr's configuration, artist monitoring, quality upgrades and files as
-they are. No changes are required to `mediarr/compose.yaml`, networking, dashboard
+they are. No changes are required to networking, dashboard
 configuration files, application exports or tests. Dashboard labels move from
 Navidrome to Aurral with the public route. There was no existing music project
 plan in `todo/`; this document is the project plan.
@@ -154,10 +157,9 @@ if it does not, plan a backed-up version upgrade separately.
    from its supported sources, not Spotify, and may find a video, live version or
    lower-quality recording. Review matches and quality before using it broadly.
    Use sources you are authorised to download from.
-9. If Soulseek is preferred, add slskd in a separate scoped change, with its own
-   credentials, persistent config and compatible download mounts. There is no
-   slskd service in the checked-in stacks. Do not assume Lidarr can fill playlist
-   gaps: Aurral's current Lidarr plugin handles full album requests only.
+9. For Soulseek, configure the checked-in slskd service using the section below.
+   Do not assume Lidarr can fill playlist gaps: Aurral's current Lidarr plugin
+   handles full album requests only.
 10. Import a second small playlist containing missing tracks after choosing the
     source. Verify completion, tagging and deduplication before importing the rest.
     Enable scheduled Spotify sync only for playlists that should keep following
@@ -166,6 +168,73 @@ if it does not, plan a backed-up version upgrade separately.
 The Lidarr plugin is optional and unnecessary for the initial playlist trial.
 Existing album management continues in Lidarr. Aurral can reuse those files
 without an API connection or a network connection to Lidarr.
+
+## slskd setup
+
+slskd runs in `mediarr/compose.yaml`, sharing Gluetun's network namespace and
+waiting for its health check at startup. It is pinned to upstream stable
+`0.26.2` and the multi-platform image digest verified on 2026-12-10. Its process
+runs as `1000:1000`, matching Aurral's worker identity. It has no library mount or
+configured shares; choosing files to share is a separate decision.
+
+1. Confirm the NAS is mounted, then create these directories owned by
+   `1000:1000` (do not recursively change existing media ownership):
+   - `/mnt/docker-data/mediarr/slskd-config`
+   - `/mnt/nas/othermedia/downloads/slskd/complete`
+   - `/mnt/nas/othermedia/downloads/slskd/incomplete`
+2. Set the following secrets in the **mediarr** Komodo stack environment:
+   - `SLSKD_SLSK_USERNAME` and `SLSKD_SLSK_PASSWORD`: Soulseek account credentials.
+     Use a separate account if another Soulseek client must remain connected.
+   - `SLSKD_USERNAME` and `SLSKD_PASSWORD`: unique slskd UI credentials, separate
+     from the Soulseek account. Do not use the upstream default password.
+   - `SLSKD_API_KEY`: a random 16–255 character key; a 64-character hex value is
+     suitable. Supply only the key, without a role prefix. Compose grants it
+     `ReadWrite` access for Aurral. Enter the same raw key in Aurral.
+3. In Gluetun's existing private `mediarr/.env` configuration, append `5030` to
+   `FIREWALL_INPUT_PORTS`, preserving every existing entry. If unset, allow
+   `8112,58846,9696,8191,5030` for the existing co-located applications and slskd.
+   These are incoming ports on the container's regular interfaces, not ports
+   forwarded through the VPN. Do not add 5030 to `FIREWALL_VPN_INPUT_PORTS`.
+4. Validate both stacks without rendering secrets:
+   `docker compose -f mediarr/compose.yaml config --quiet` and
+   `docker compose -f streaming/compose.yaml config --quiet`, with their required
+   environment variables available. Coordinate the deployment through Komodo:
+   recreating Gluetun changes the namespace used by Deluge, Prowlarr and
+   FlareSolverr, so recreate those dependants with it. Then start slskd and
+   recreate Aurral to add its download mount.
+5. Open `http://applications.hs.74services.net:5030` over Headscale, sign in and
+   verify Soulseek login. The UI/API is bound only to `100.96.0.6`; there is no
+   public Traefik route. Remote configuration and file management stay disabled.
+   Do not override the environment-managed credentials or paths in
+   `/mnt/docker-data/mediarr/slskd-config/slskd.yml`, which takes precedence.
+6. In Aurral **Settings > Downloads > slskd**, enable slskd, use Server URL
+   `http://slskd:5030` and the raw API key, then select **Test connection**.
+   Gluetun and Aurral share the dedicated external `slskd` network and resolve
+   each other by their service names. Create this network once before deployment
+   with `docker network create slskd`. Both containers mount the same host download directory at
+   `/downloads/slskd`; no remote path mapping is needed. Keep Aurral's Library
+   at `/data/library`. Aurral moves completed files from
+   `/downloads/slskd/complete` into that library.
+7. Test one authorised download. Confirm completion, import, playback, ownership
+   `1000:1000` and removal of the imported file from the download directory.
+   Verify unauthenticated API access fails, UI login works, and settings survive
+   a restart. Verify slskd's outbound traffic uses the VPN and stops when the
+   tunnel is unavailable. Check the other VPN dependants still work.
+
+No host Soulseek peer port is published. For full peer reachability, the VPN
+provider must support an additional forwarded TCP port. Configure that port as
+slskd's `SLSKD_SLSK_LISTEN_PORT` and allow it in Gluetun's
+`FIREWALL_VPN_INPUT_PORTS`, preserving any Deluge forwarding. Do not reuse the same
+forwarded port for both clients. Without forwarding, connections to peers that
+also lack incoming connectivity may fail. Provider support and dynamic port
+assignment must be checked on the deployed VPN before relying on this source.
+
+Back up slskd's `/app` consistently and treat the backup as secret-bearing.
+To remove this integration, stop slskd, remove its service, Gluetun's `slskd`
+network membership and Headscale port 5030, and Aurral's download mount; disable the source in
+Aurral and remove only 5030 from Gluetun's input-port list. Recreate the affected
+VPN dependants together. Retain configuration and download directories for
+recovery; no persistent data needs to be deleted.
 
 ## Validation and acceptance
 
@@ -224,3 +293,7 @@ Reviewed 2026-12-08; recheck against the chosen release before deployment.
 - [Navidrome and Subsonic](https://docs.aurral.org/integrations/navidrome/)
 - [Lidarr integration](https://docs.aurral.org/integrations/lidarr/)
 - [Pinned release notes](https://github.com/lklynet/aurral/releases/tag/v3.3.0)
+- [Aurral slskd integration](https://docs.aurral.org/integrations/slskd/)
+- [slskd Docker setup](https://github.com/slskd/slskd/blob/0.26.2/docs/docker.md)
+- [slskd configuration and API keys](https://github.com/slskd/slskd/blob/0.26.2/docs/config.md)
+- [slskd pinned release](https://github.com/slskd/slskd/releases/tag/0.26.2)

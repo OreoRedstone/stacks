@@ -96,9 +96,15 @@ services:
         bind:
           create_host_path: false
       - /mnt/nas/othermedia/media/music:/music:ro
+      - type: bind
+        source: /mnt/nas/othermedia/downloads/slskd
+        target: /downloads/slskd
+        bind:
+          create_host_path: false
     networks:
       - default
       - traefik
+      - slskd
     labels:
       traefik.enable: true
       traefik.docker.network: traefik
@@ -168,3 +174,6 @@ networks:
   forgejo-plugin-read:
     external: true
     name: forgejo-plugin-read
+  slskd:
+    external: true
+    name: slskd
