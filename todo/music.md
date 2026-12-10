@@ -180,8 +180,7 @@ configured shares; choosing files to share is a separate decision.
 1. Confirm the NAS is mounted, then create these directories owned by
    `1000:1000` (do not recursively change existing media ownership):
    - `/mnt/docker-data/mediarr/slskd-config`
-   - `/mnt/nas/othermedia/downloads/slskd/complete`
-   - `/mnt/nas/othermedia/downloads/slskd/incomplete`
+   - `/mnt/nas/othermedia/downloads/slskd`
 2. Set the following secrets in the **mediarr** Komodo stack environment:
    - `SLSKD_SLSK_USERNAME` and `SLSKD_SLSK_PASSWORD`: Soulseek account credentials.
      Use a separate account if another Soulseek client must remain connected.
@@ -212,9 +211,10 @@ configured shares; choosing files to share is a separate decision.
    Gluetun and Aurral share the dedicated external `slskd` network and resolve
    each other by their service names. Create this network once before deployment
    with `docker network create slskd`. Both containers mount the same host download directory at
-   `/downloads/slskd`; no remote path mapping is needed. Keep Aurral's Library
-   at `/data/library`. Aurral moves completed files from
-   `/downloads/slskd/complete` into that library.
+   `/downloads/slskd`; no remote path mapping is needed. slskd stores completed
+   files there and creates its default incomplete directory under `/app`.
+   Keep Aurral's Library at `/data/library`; Aurral moves completed downloads
+   into that library.
 7. Test one authorised download. Confirm completion, import, playback, ownership
    `1000:1000` and removal of the imported file from the download directory.
    Verify unauthenticated API access fails, UI login works, and settings survive
