@@ -46,6 +46,7 @@ services:
       SLSKD_PASSWORD: ${SLSKD_PASSWORD:?Set SLSKD_PASSWORD in Komodo}
       SLSKD_API_KEY: "role=Administrator;${SLSKD_API_KEY:?Set SLSKD_API_KEY in Komodo}"
       SLSKD_DOWNLOADS_DIR: /downloads/slskd
+      SLSKD_SHARED_DIR: /shares/lidarr;/shares/aurral
     volumes:
       - type: bind
         source: /mnt/docker-data/mediarr/slskd-config
@@ -55,6 +56,18 @@ services:
       - type: bind
         source: /mnt/nas/othermedia/downloads/slskd
         target: /downloads/slskd
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/nas/othermedia/media/music
+        target: /shares/lidarr
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/nas/othermedia/media/aurral/library
+        target: /shares/aurral
+        read_only: true
         bind:
           create_host_path: false
     labels:

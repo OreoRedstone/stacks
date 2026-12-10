@@ -174,8 +174,17 @@ without an API connection or a network connection to Lidarr.
 slskd runs in `mediarr/compose.yaml`, sharing Gluetun's network namespace and
 waiting for its health check at startup. It is pinned to upstream stable
 `0.26.2` and the multi-platform image digest verified on 2026-12-10. Its process
-runs as `1000:1000`, matching Aurral's worker identity. It has no library mount or
-configured shares; choosing files to share is a separate decision.
+runs as `1000:1000`, matching Aurral's worker identity. Both music libraries are
+shared on Soulseek through read-only mounts:
+
+| Host folder | slskd share |
+| --- | --- |
+| `/mnt/nas/othermedia/media/music` | `/shares/lidarr` |
+| `/mnt/nas/othermedia/media/aurral/library` | `/shares/aurral` |
+
+`SLSKD_SHARED_DIR` lists both container paths, separated by a semicolon. The
+Aurral mount includes only its Library folder, not its configuration or download
+staging directory. Read-only mounts prevent slskd from modifying either library.
 
 1. Confirm the NAS is mounted, then create these directories owned by
    `1000:1000` (do not recursively change existing media ownership):
@@ -207,6 +216,15 @@ configured shares; choosing files to share is a separate decision.
    public Traefik route. Remote configuration and file management stay disabled.
    Do not override the environment-managed credentials or paths in
    `/mnt/docker-data/mediarr/slskd-config/slskd.yml`, which takes precedence.
+   Ensure any existing `shares.directories` setting in that file is removed or
+   matches `/shares/lidarr` and `/shares/aurral`. For an existing deployment,
+   confirm both host library folders exist and are readable by `1000:1000`,
+   then recreate only slskd through Komodo to apply the added mounts/environment.
+   In the slskd UI, rescan shares and confirm both folders have indexed files.
+   Rescan after library changes if the share index has not refreshed. Uploads
+   start when another user requests a shared file; a nonzero index does not
+   guarantee immediate upload activity. Verify browsing and a requested transfer
+   from a separate Soulseek account before treating uploading as confirmed.
 6. In Aurral **Settings > Downloads > slskd**, enable slskd, use Server URL
    `http://slskd:5030` and the raw API key, then select **Test connection**.
    Gluetun and Aurral share the dedicated external `slskd` network and resolve
