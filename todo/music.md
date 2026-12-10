@@ -87,9 +87,9 @@ creation disabled. Its existing `/data` database and `/music` mounts are preserv
       - /mnt/nas/othermedia/media/aurral:/aurral:ro
 ```
 
-Set Aurral's Library folder to `/data/library`. Add `/aurral/library` as a
+Keep Aurral's deployed Library folder at `/data/downloads/aurral`. Add `/aurral/downloads/aurral` as a
 Navidrome music library in its UI. Aurral writes playlists into
-`/data/library/_playlists`; Navidrome sees `/aurral/library/_playlists`.
+`/data/downloads/aurral/_playlists`; Navidrome sees `/aurral/downloads/aurral/_playlists`.
 New library tracks use relative paths in those playlists. Existing Lidarr tracks
 use absolute `/music/...` paths, which deliberately match in both containers.
 
@@ -130,16 +130,16 @@ if it does not, plan a backed-up version upgrade separately.
    consistently before changing its library configuration. Record the image and
    library settings currently in use.
 2. Create `/mnt/docker-data/streaming/aurral-config` and
-   `/mnt/nas/othermedia/media/aurral/library`, owned by `1000:1000`. Confirm access
+   `/mnt/nas/othermedia/media/aurral/downloads/aurral`, owned by `1000:1000`. Confirm access
    on the host. Do not recursively change ownership on existing media or create
    directories over an absent NAS mount.
 3. Validate the checked-in Compose without printing secrets, then deploy only
    Aurral and the updated Navidrome through Komodo.
    They have no startup ordering requirement; no `depends_on` is needed.
 4. In Aurral, choose **Read in place**, add `/music` as a read-only folder and set
-   the writable Library to `/data/library`. Scan and confirm existing tracks play.
+   the writable Library to `/data/downloads/aurral`. Scan and confirm existing tracks play.
    Keep existing artists unmonitored in Aurral to avoid duplicate album fetching.
-5. Add `/aurral/library` in Navidrome and confirm it still sees the original
+5. Add `/aurral/downloads/aurral` in Navidrome and confirm it still sees the original
    `/music` library. Do not enable global missing-file purging: it can erase
    ratings, play counts and playlist entries during a temporary NAS outage.
 6. Connect Spotify. Import one small playlist with tracks already present locally;
@@ -180,7 +180,7 @@ shared on Soulseek through read-only mounts:
 | Host folder | slskd share |
 | --- | --- |
 | `/mnt/nas/othermedia/media/music` | `/shares/lidarr` |
-| `/mnt/nas/othermedia/media/aurral/library` | `/shares/aurral` |
+| `/mnt/nas/othermedia/media/aurral/downloads/aurral` | `/shares/aurral` |
 
 `SLSKD_SHARED_DIR` lists both container paths, separated by a semicolon. The
 Aurral mount includes only its Library folder, not its configuration or download
@@ -232,7 +232,7 @@ staging directory. Read-only mounts prevent slskd from modifying either library.
    with `docker network create slskd`. Both containers mount the same host download directory at
    `/downloads/slskd`; no remote path mapping is needed. slskd stores completed
    files there and creates its default incomplete directory under `/app`.
-   Keep Aurral's Library at `/data/library`; Aurral moves completed downloads
+   Keep Aurral's Library at `/data/downloads/aurral`; Aurral moves completed downloads
    into that library.
 7. Test one authorised download. Confirm completion, import, playback, ownership
    `1000:1000` and removal of the imported file from the download directory.

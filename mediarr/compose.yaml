@@ -65,7 +65,7 @@ services:
         bind:
           create_host_path: false
       - type: bind
-        source: /mnt/nas/othermedia/media/aurral/library
+        source: /mnt/nas/othermedia/media/aurral/downloads/aurral
         target: /shares/aurral
         read_only: true
         bind:
