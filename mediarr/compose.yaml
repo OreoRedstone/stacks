@@ -45,8 +45,7 @@ services:
       SLSKD_USERNAME: ${SLSKD_USERNAME:?Set SLSKD_USERNAME in Komodo}
       SLSKD_PASSWORD: ${SLSKD_PASSWORD:?Set SLSKD_PASSWORD in Komodo}
       SLSKD_API_KEY: "role=ReadWrite;${SLSKD_API_KEY:?Set SLSKD_API_KEY in Komodo}"
-      SLSKD_DOWNLOADS_DIR: /downloads/slskd/complete
-      SLSKD_INCOMPLETE_DIR: /downloads/slskd/incomplete
+      SLSKD_DOWNLOADS_DIR: /downloads/slskd
     volumes:
       - type: bind
         source: /mnt/docker-data/mediarr/slskd-config
