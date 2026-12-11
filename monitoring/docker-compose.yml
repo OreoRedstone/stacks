@@ -1,6 +1,6 @@
 services:
   grafana:
-    image: grafana/grafana-enterprise:latest@sha256:255cf088bf7ce26f4ce335eb48184b39dbacb7e34c81f4c16552aab433224b66
+    image: grafana/grafana-enterprise:latest@sha256:a57df624913e2ac2895b5dc7106064a17f3641a4dd410941e3696000a6583f9e
     container_name: grafana
     restart: always
     user: 0:0 # Temp fix for permissions in the volume
@@ -16,7 +16,7 @@ services:
       - homepage.description=Data Visualisation
 
   prometheus:
-    image: prom/prometheus:latest@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    image: prom/prometheus:latest@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
     container_name: prometheus
     restart: always
     volumes:
@@ -43,7 +43,7 @@ services:
       - homepage.description=Container Monitoring
 
   influxdb:
-    image: influxdb:2@sha256:e4572d094ac3272f06528ea904ce6b4cb3bb19be2db3b3b1acbd27ba5c3a73e2
+    image: influxdb:2@sha256:93e3e123c9253a72b57fa67f9bef24ed2705969fee860bbd72623f8750cc87df
     container_name: influxdb
     restart: always
     ports:
