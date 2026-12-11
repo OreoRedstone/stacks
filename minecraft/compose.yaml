@@ -1,6 +1,6 @@
 services:
   router:
-    image: itzg/mc-router:1.57.2@sha256:0e9817c1692885896ba1db51dbfc8f99d566644a2fbe69ccdde43c5c4108c7c8
+    image: itzg/mc-router:1.57.4@sha256:5ff8a2a785142c42b4463720463173d8599f0b4dd717249fc5627c4d4e6b12f2
     restart: unless-stopped
     command: "-debug -in-docker"
     environment:
@@ -81,7 +81,7 @@ services:
       glance.name: JujutsuCraft
       glance.category: Gaming
   tellus:
-    image: itzg/minecraft-server:2026.11.1-java25-alpine@sha256:71fe93c80dc411c290ca4fe26ba27b13e5343b5999843204e81498181a4a178b
+    image: itzg/minecraft-server:2026.12.0-java25-alpine@sha256:2a03ba5b5a036806378cfda088ddfdddb7420f056ceacfb64c57aafc44ffec7e
     restart: unless-stopped
     environment:
       EULA: "TRUE"
@@ -117,7 +117,7 @@ services:
   #     glance.name: Create
   #     glance.category: Gaming
   vanilla:
-    image: itzg/minecraft-server:2026.11.1-java25-alpine@sha256:71fe93c80dc411c290ca4fe26ba27b13e5343b5999843204e81498181a4a178b
+    image: itzg/minecraft-server:2026.12.0-java25-alpine@sha256:2a03ba5b5a036806378cfda088ddfdddb7420f056ceacfb64c57aafc44ffec7e
     restart: unless-stopped
     environment:
       EULA: "TRUE"
@@ -136,7 +136,7 @@ services:
       glance.name: Vanilla MC
       glance.category: Gaming
   deceased-craft:
-      image: itzg/minecraft-server:2026.11.1-java21-alpine@sha256:3890f792a7f8907d3e354e9dfadbad32a50acb20c4b373b677565cc4d942d6c2
+      image: itzg/minecraft-server:2026.12.0-java21-alpine@sha256:1d82c44a4366321e45b9b786dfdccd0ae5c238f11523287ccbd2975d8815e113
       restart: unless-stopped
       environment:
         EULA: "TRUE"
@@ -157,7 +157,7 @@ services:
         glance.name: DeceasedCraft
         glance.category: Gaming
   monifactory:
-      image: itzg/minecraft-server:2026.11.1-java21-alpine@sha256:3890f792a7f8907d3e354e9dfadbad32a50acb20c4b373b677565cc4d942d6c2
+      image: itzg/minecraft-server:2026.12.0-java21-alpine@sha256:1d82c44a4366321e45b9b786dfdccd0ae5c238f11523287ccbd2975d8815e113
       restart: unless-stopped
       environment:
         EULA: "TRUE"
