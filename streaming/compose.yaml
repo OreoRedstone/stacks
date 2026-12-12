@@ -1,6 +1,6 @@
 services:
   meilisearch:
-    image: getmeili/meilisearch:v1.59.0@sha256:159db8c7967f7443f7f4b73fe0382e31cbdc27727641d9867d246c71685ad0e5
+    image: getmeili/meilisearch:v1.60.1@sha256:886ac790377daf1aa13a837c59591bd763c3d4917c22e098fa86d684dfdba9e3
     restart: unless-stopped
     environment:
       MEILI_ENV: production
@@ -53,7 +53,7 @@ services:
       glance.description: Movies and TV
 
   wizarr:
-    image: ghcr.io/wizarrrr/wizarr:v2026.10.1@sha256:08f2c6de534ec7d36d39a4f55b7c5c379021ca881dc519c702aad0ddafbdc67a
+    image: ghcr.io/wizarrrr/wizarr:v2026.12.0@sha256:cb78c7c581229792c3534bd1a720b586aeb14347532a08d27888fe11610c623f
     restart: unless-stopped
     networks:
       - traefik
@@ -76,7 +76,7 @@ services:
       glance.description: Setup for Jellyfin
 
   aurral:
-    image: ghcr.io/lklynet/aurral:3.3.0@sha256:8804166fbf0131594d357c0474794d2428100dc9e5055d026bbc7c90e2343c32
+    image: ghcr.io/lklynet/aurral:3.4.0@sha256:56e116d4b82d47b938ba0abdcc8af90cf66a9fe1e798d78edf46a4add847aed1
     restart: unless-stopped
     environment:
       PUID: "1000"
@@ -119,7 +119,7 @@ services:
       glance.description: Music Streaming and Playlists
 
   navidrome:
-    image: deluan/navidrome:latest@sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52
+    image: deluan/navidrome:latest@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4
     user: 1000:1000
     networks:
       - default
