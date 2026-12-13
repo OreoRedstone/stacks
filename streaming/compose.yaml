@@ -6,6 +6,8 @@ services:
       MEILI_ENV: production
       MEILI_MASTER_KEY: ${MEILISEARCH_MASTER_KEY:?Set MEILISEARCH_MASTER_KEY in Komodo}
       MEILI_NO_ANALYTICS: "true"
+      # Enable only for a backed-up, deliberate database migration.
+      MEILI_UPGRADE_DB: ${MEILI_UPGRADE_DB:-false}
     volumes:
       - /mnt/docker-data/streaming/meilisearch-data:/meili_data
     networks:
