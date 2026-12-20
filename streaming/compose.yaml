@@ -1,6 +1,6 @@
 services:
   meilisearch:
-    image: getmeili/meilisearch:v1.60.1@sha256:886ac790377daf1aa13a837c59591bd763c3d4917c22e098fa86d684dfdba9e3
+    image: getmeili/meilisearch:v1.60.2@sha256:b157ba34b1b66bd0a9bfe88a67b50bcd75048a33eea23d5b3a421b42de9fcc64
     restart: unless-stopped
     environment:
       MEILI_ENV: production
@@ -55,7 +55,7 @@ services:
       glance.description: Movies and TV
 
   wizarr:
-    image: ghcr.io/wizarrrr/wizarr:v2026.12.0@sha256:cb78c7c581229792c3534bd1a720b586aeb14347532a08d27888fe11610c623f
+    image: ghcr.io/wizarrrr/wizarr:v2026.12.1@sha256:c5e72cc23defa344c26d69cb99769f4aaf6c063ee163ed23d07c6bb0d9d57354
     restart: unless-stopped
     networks:
       - traefik
@@ -78,7 +78,7 @@ services:
       glance.description: Setup for Jellyfin
 
   aurral:
-    image: ghcr.io/lklynet/aurral:3.4.0@sha256:56e116d4b82d47b938ba0abdcc8af90cf66a9fe1e798d78edf46a4add847aed1
+    image: ghcr.io/lklynet/aurral:3.4.1@sha256:1e516567425226bbb61adb770c8746170c576b1e401f6cb7c2f973f200868399
     restart: unless-stopped
     environment:
       PUID: "1000"
@@ -142,7 +142,7 @@ services:
       traefik.enable: false
 
   kavita:
-    image: jvmilazz0/kavita:latest@sha256:31181a32f0dda73cae68721867028a7253d57881b58bea5754cd9e578e75421a
+    image: jvmilazz0/kavita:latest@sha256:699638256eaf484bb634deb9a68dbf93b9aeb77562bfe2f90c9b57dbdfff2571
     user: 1000:1000
     networks:
       - traefik
