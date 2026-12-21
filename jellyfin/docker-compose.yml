@@ -31,7 +31,7 @@ services:
       - homepage.href=https://stream.74services.net
       - homepage.description=Media Streaming
   wizarr:
-    image: ghcr.io/wizarrrr/wizarr:latest@sha256:08f2c6de534ec7d36d39a4f55b7c5c379021ca881dc519c702aad0ddafbdc67a
+    image: ghcr.io/wizarrrr/wizarr:latest@sha256:078d754c15b2f0ea64c0930884e7c183da81df7a104d84e2d9029902805dacef
     networks:
       - nginx-proxy
     volumes:
