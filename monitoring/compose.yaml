@@ -74,14 +74,15 @@ services:
       glance.parent: grafana
       glance.name: InfluxDB
       glance.category: Management
-      
+
   cadvisor:
     image: ghcr.io/google/cadvisor:v0.61.0@sha256:448ca9b1ce0d3f2eb7563938030908a4b81ddfe959a3fe5e62f691fd4b2cb417
     restart: unless-stopped
     command:
-      - "--housekeeping_interval=10s"
+      - "--housekeeping_interval=30s"
       - "--docker_only"
       - "--docker=tcp://docker-socket-proxy:2375"
+      - "--store_container_labels=false"
     volumes:
     - /:/rootfs:ro
     - /sys:/sys:ro
