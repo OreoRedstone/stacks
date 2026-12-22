@@ -22,8 +22,7 @@ services:
       - ${ORCA_PAIRING_ADDRESS:-applications.hs.74services.net}
       - --no-pairing
     volumes:
-      - /mnt/docker-data/orca/home:/home/orca
-      - /mnt/docker-data/orca/projects:/projects
+      - /mnt/docker-data/ai/orca/home:/home/orca
     ports:
       - ${ORCA_HOST_BIND_IP:-100.96.0.6}:6768:6768
     security_opt:
@@ -40,7 +39,7 @@ services:
     image: ollama/ollama:latest
     restart: unless-stopped
     volumes:
-      - /mnt/docker-data/orca/ollama:/root/.ollama
+      - /mnt/docker-data/ai/ollama:/root/.ollama
       - /mnt/nas/ollama/models:/models
     environment:
       OLLAMA_MODELS: "/models"
@@ -48,3 +47,29 @@ services:
       OLLAMA_MAX_LOADED_MODELS: "1"
       OLLAMA_KEEP_ALIVE: "30m"
       OLLAMA_CONTEXT_LENGTH: "4096"
+    labels:
+      glance.name: Ollama
+      glance.id: ollama
+      glance.category: Management
+      glance.description: Local AI Inference
+
+  openhands:
+    image: ghcr.io/openhands/agent-canvas:latest
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    environment:
+      LOCAL_BACKEND_API_KEY: ${OPENHANDS_API_KEY:?Set OPENHANDS_API_KEY}
+      OH_SECRET_KEY: ${OPENHANDS_SECRET_KEY:?Set OPENHANDS_SECRET_KEY}
+      AGENT_CANVAS_DISABLE_TELEMETRY: "true"
+    volumes:
+      - /mnt/docker-data/ai/openhands/data:/home/openhands/.openhands
+      - /mnt/docker-data/ai/openhands/projects:/projects
+    ports:
+      - ${ORCA_HOST_BIND_IP:-100.96.0.6}:8000:8000
+    labels:
+      glance.name: OpenHands
+      glance.id: openhands
+      glance.category: Management
+      glance.description: Autonomous AI Agent Canvas
