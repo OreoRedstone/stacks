@@ -36,7 +36,7 @@ services:
       glance.description: Remote Agent Runtime
 
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:latest@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
     restart: unless-stopped
     volumes:
       - /mnt/docker-data/ai/ollama:/root/.ollama
@@ -54,7 +54,7 @@ services:
       glance.description: Local AI Inference
 
   openhands:
-    image: ghcr.io/openhands/agent-canvas:latest
+    image: ghcr.io/openhands/agent-canvas:latest@sha256:9060bc2e07d9cbcaa5bd96b53ae3f2dd0094e795db1ce42696b283833a3b998f
     init: true
     restart: unless-stopped
     depends_on:
