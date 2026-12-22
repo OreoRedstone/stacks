@@ -35,3 +35,16 @@ services:
       glance.id: orca
       glance.category: Management
       glance.description: Remote Agent Runtime
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - /mnt/docker-data/orca/ollama:/root/.ollama
+      - /mnt/nas/ollama/models:/models
+    environment:
+      OLLAMA_MODELS: "/models"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "30m"
+      OLLAMA_CONTEXT_LENGTH: "4096"
