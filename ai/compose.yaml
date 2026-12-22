@@ -57,6 +57,7 @@ services:
     image: ghcr.io/openhands/agent-canvas:latest
     init: true
     restart: unless-stopped
+    user: "1000:1000"
     depends_on:
       - ollama
     environment:
