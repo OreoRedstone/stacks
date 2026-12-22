@@ -1,6 +1,5 @@
 services:
   orca:
-    image: local/orca-server:1.4.258
     build:
       context: .
       dockerfile: Dockerfile
