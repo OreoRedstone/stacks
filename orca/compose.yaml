@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        ORCA_VERSION: "1.4.258"
+        ORCA_VERSION: "1.4.319"
     init: true
     restart: unless-stopped
     user: "1000:1000"
