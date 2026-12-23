@@ -55,7 +55,7 @@ services:
       glance.description: Movies and TV
 
   wizarr:
-    image: ghcr.io/wizarrrr/wizarr:v2026.12.1@sha256:c5e72cc23defa344c26d69cb99769f4aaf6c063ee163ed23d07c6bb0d9d57354
+    image: ghcr.io/wizarrrr/wizarr:v2026.12.2@sha256:078d754c15b2f0ea64c0930884e7c183da81df7a104d84e2d9029902805dacef
     restart: unless-stopped
     networks:
       - traefik
@@ -78,7 +78,7 @@ services:
       glance.description: Setup for Jellyfin
 
   aurral:
-    image: ghcr.io/lklynet/aurral:3.4.1@sha256:1e516567425226bbb61adb770c8746170c576b1e401f6cb7c2f973f200868399
+    image: ghcr.io/lklynet/aurral:3.5.2@sha256:3d00eb6d6d83842a39e511586b8bc292b46baabc1d55b2f998625e23354851ef
     restart: unless-stopped
     environment:
       PUID: "1000"
@@ -121,7 +121,7 @@ services:
       glance.description: Music Streaming and Playlists
 
   navidrome:
-    image: deluan/navidrome:latest@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4
+    image: deluan/navidrome:latest@sha256:3df0fca81d2b81d3ccff31ab654dff091f87925aaf88ff1724fc4a6baed2e04f
     user: 1000:1000
     networks:
       - default
