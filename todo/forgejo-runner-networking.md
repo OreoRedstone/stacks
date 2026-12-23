@@ -5,22 +5,21 @@
 The runner's control-plane URL and the URL used by job containers are separate
 reachability requirements. The runner registers and polls Forgejo using its
 `server.connections.*.url`; `actions/checkout` runs in a job container and must
-reach the repository URL supplied by Forgejo. Forgejo documents `ROOT_URL` as
-the public URL and Docker Compose service DNS as network-scoped. Thus a runner
-can successfully contact Forgejo while a job container still cannot clone the
-repository.
+reach the repository URL supplied by Forgejo. Forgejo now uses its public
+`ROOT_URL` (`https://forgejo.74services.net`), while the runner's control-plane
+URL remains internal. Thus a runner can successfully contact Forgejo while a
+job container still cannot clone the repository.
 
 ## Recommended Compose fix
 
-Use the host Docker daemon for the runner to create job containers, attach the
-Forgejo and runner services to a dedicated named Compose network, and set
-`container.network` in the runner config to that same network. Give Forgejo an
-alias on that network matching its existing `ROOT_URL` hostname. This makes the
-canonical clone hostname resolve directly to the Forgejo container from job
-containers, without changing the URL presented to Tailnet clients. The
-`container.network` option selects the network for runner-created containers;
-with a separate DinD daemon, it would need to exist in that separate daemon,
-not just on the outer Compose network.
+The runner currently creates job containers through the host Docker daemon and
+attaches them to `forgejo-actions`. Since the canonical URL is HTTPS and TLS
+terminates upstream of Traefik, a direct DNS alias to the Forgejo container
+cannot serve that URL. Confirm job containers can reach the public ingress and
+complete checkout; if not, configure a private HTTPS route that presents a
+certificate valid for `forgejo.74services.net`. The `container.network` option
+selects the network for runner-created containers; with a separate DinD daemon,
+the required route would need to exist in that separate daemon's network too.
 
 Mount the host Docker socket only into the runner service, keep
 `container.docker_host: "-"`, `container.privileged: false`, and

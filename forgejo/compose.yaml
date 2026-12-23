@@ -24,8 +24,8 @@ services:
       FORGEJO__service__DISABLE_REGISTRATION: "true"
       FORGEJO__service__REQUIRE_SIGNIN_VIEW: "false"
       FORGEJO__repository__DEFAULT_PRIVATE: private
-      FORGEJO__server__DOMAIN: applications.hs.74services.net
-      FORGEJO__server__ROOT_URL: http://applications.hs.74services.net:3000/
+      FORGEJO__server__DOMAIN: forgejo.74services.net
+      FORGEJO__server__ROOT_URL: https://forgejo.74services.net/
       FORGEJO__server__HTTP_PORT: "3000"
       FORGEJO__server__SSH_DOMAIN: applications.hs.74services.net
       FORGEJO__server__SSH_PORT: "2222"
@@ -41,6 +41,7 @@ services:
       forgejo-plugin-read:
         aliases:
           - applications.hs.74services.net
+      traefik: {}
     ports:
       - 100.96.0.6:3000:3000
       - 100.96.0.6:2222:2222
@@ -49,14 +50,21 @@ services:
     cap_drop:
       - ALL
     labels:
+      traefik.enable: true
+      traefik.docker.network: traefik
+      traefik.http.routers.forgejo.rule: Host(`forgejo.74services.net`)
+      traefik.http.services.forgejo.loadbalancer.server.port: 3000
+      homelab.canonical-route: https://forgejo.74services.net
       glance.name: Forgejo
       glance.id: forgejo
       glance.category: Management
-      glance.url: http://applications.hs.74services.net:3000
-      glance.description: Private Git Hosting
+      glance.url: https://forgejo.74services.net
+      glance.description: Public Git Hosting
 
 networks:
   forgejo-actions:
     name: forgejo-actions
   forgejo-plugin-read:
     name: forgejo-plugin-read
+  traefik:
+    external: true

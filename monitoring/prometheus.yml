@@ -99,6 +99,7 @@ scrape_configs:
           - https://romm.74services.net
           - https://books.74services.net
           - https://stream.74services.net
+          - https://forgejo.74services.net
           - https://wizarr.74services.net
           - https://music.74services.net
           - https://vault.74services.net
