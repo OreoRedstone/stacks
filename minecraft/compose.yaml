@@ -1,6 +1,6 @@
 services:
   router:
-    image: itzg/mc-router:1.57.2@sha256:0e9817c1692885896ba1db51dbfc8f99d566644a2fbe69ccdde43c5c4108c7c8
+    image: itzg/mc-router:1.58.8@sha256:86b50fb5d55d4c2386414e1a3579e96c0a3d162415c43a37317bd12357855ef4
     restart: unless-stopped
     command: "-debug -in-docker"
     environment:
@@ -81,7 +81,7 @@ services:
       glance.name: JujutsuCraft
       glance.category: Gaming
   tellus:
-    image: itzg/minecraft-server:2026.11.1-java25-alpine@sha256:71fe93c80dc411c290ca4fe26ba27b13e5343b5999843204e81498181a4a178b
+    image: itzg/minecraft-server:2026.12.1-java25-alpine@sha256:ccc4670d40af93e380f07f14b52e1bc4dbfe486c801d6e29aa69765022c23df6
     restart: unless-stopped
     environment:
       EULA: "TRUE"
@@ -100,7 +100,7 @@ services:
       glance.name: TellusMC
       glance.category: Gaming
   will-forever:
-    image: itzg/minecraft-server:2026.11.1-java25-alpine@sha256:71fe93c80dc411c290ca4fe26ba27b13e5343b5999843204e81498181a4a178b
+    image: itzg/minecraft-server:2026.12.1-java25-alpine@sha256:ccc4670d40af93e380f07f14b52e1bc4dbfe486c801d6e29aa69765022c23df6
     restart: unless-stopped
     environment:
       EULA: "TRUE"
@@ -136,7 +136,7 @@ services:
   #     glance.name: Create
   #     glance.category: Gaming
   vanilla:
-    image: itzg/minecraft-server:2026.11.1-java25-alpine@sha256:71fe93c80dc411c290ca4fe26ba27b13e5343b5999843204e81498181a4a178b
+    image: itzg/minecraft-server:2026.12.1-java25-alpine@sha256:ccc4670d40af93e380f07f14b52e1bc4dbfe486c801d6e29aa69765022c23df6
     restart: unless-stopped
     environment:
       EULA: "TRUE"
@@ -155,7 +155,7 @@ services:
       glance.name: Vanilla MC
       glance.category: Gaming
   deceased-craft:
-      image: itzg/minecraft-server:2026.11.1-java21-alpine@sha256:3890f792a7f8907d3e354e9dfadbad32a50acb20c4b373b677565cc4d942d6c2
+      image: itzg/minecraft-server:2026.12.1-java21-alpine@sha256:50e7c6019a379641d71c45dee6a0d3c44e098e681fcb66e79e6667a97001d2b2
       restart: unless-stopped
       environment:
         EULA: "TRUE"
@@ -176,7 +176,7 @@ services:
         glance.name: DeceasedCraft
         glance.category: Gaming
   monifactory:
-      image: itzg/minecraft-server:2026.11.1-java21-alpine@sha256:3890f792a7f8907d3e354e9dfadbad32a50acb20c4b373b677565cc4d942d6c2
+      image: itzg/minecraft-server:2026.12.1-java21-alpine@sha256:50e7c6019a379641d71c45dee6a0d3c44e098e681fcb66e79e6667a97001d2b2
       restart: unless-stopped
       environment:
         EULA: "TRUE"
