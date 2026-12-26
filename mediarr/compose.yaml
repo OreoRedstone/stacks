@@ -1,6 +1,6 @@
 services:
   vpn:
-    image: qmcgaw/gluetun:latest@sha256:7dd4fecca80b6ca65b31503e1292126be23511a3044f3e712c1c007d58e891d9
+    image: qmcgaw/gluetun:latest@sha256:c6e5137f3e678c597131bcd48b49d57c06427daeadc0381d9f2f2ed2d262fbf3
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
@@ -81,7 +81,7 @@ services:
       glance.url: http://applications.hs.74services.net:5030
 
   deluge:
-    image: lscr.io/linuxserver/deluge:latest@sha256:9ec59d3d46e51240159e147aa7c54769573c5f7e30163b0f6a6818c9992c4f8c
+    image: lscr.io/linuxserver/deluge:latest@sha256:3556f1100d9ea06c26db0daf3cf395eb615355fde0526cdbf5520114be457752
     restart: unless-stopped
     environment:
       PUID: 1000
@@ -103,7 +103,7 @@ services:
       glance.url: http://applications.hs.74services.net:8112
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:latest@sha256:1aa1afd6c10534389d0659d61108d9a5a983dff0e7e03e39c93b53a64c2df0e0
+    image: lscr.io/linuxserver/prowlarr:latest@sha256:e89b1e7cabe90c1764742170febaaf01bb8feb2e59c1bbcdb76a3db20fd33c3f
     environment:
       PUID: 1000
       PGID: 1000
@@ -126,7 +126,7 @@ services:
       homelab.canonical-route: https://prowlarr.74services.net
 
   sonarr:
-    image: lscr.io/linuxserver/sonarr:latest@sha256:cc6192b35a9e29b784f7ea5f5d0aed048efbecc31289283c502814c51cb56ec7
+    image: lscr.io/linuxserver/sonarr:latest@sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293
     restart: unless-stopped
     environment:
       PUID: 1000
@@ -152,7 +152,7 @@ services:
       glance.url: https://sonarr.74services.net
 
   radarr:
-    image: lscr.io/linuxserver/radarr:latest@sha256:07d984c203ea7f124d7382cf8155b3a84737f2d7877447259c9d20b69702d994
+    image: lscr.io/linuxserver/radarr:latest@sha256:70ac2568d013c5dbdd19c4d44096aa21bf6bd4f72df1c0acbb5a032074b3ca3d
     restart: unless-stopped
     environment:
       PUID: 1000
@@ -178,7 +178,7 @@ services:
       glance.url: https://radarr.74services.net
 
   lidarr:
-    image: lscr.io/linuxserver/lidarr:latest@sha256:840da67c4cb3994238e3d05002851a0ff8f311eb0a37e622720b1e909ee987c9
+    image: lscr.io/linuxserver/lidarr:latest@sha256:a41dc107e2ef71a8f6dd4dffb0e3d996dbdf1861203198f59b8a522953d1e77d
     environment:
       PUID: 1000
       PGID: 1000
@@ -203,7 +203,7 @@ services:
       glance.url: https://lidarr.74services.net
       
   bazarr:
-    image: lscr.io/linuxserver/bazarr:latest@sha256:eadd15749fabef3d6a8e4c65488bf71ee4df82e16c8bc7a030abedb0078d3fdb
+    image: lscr.io/linuxserver/bazarr:latest@sha256:80949d78aac6b9b1fb7a242b480e74b0370a80be966fc14bdd2133ecd93098fa
     restart: unless-stopped
     environment:
       PUID: 1000
@@ -229,7 +229,7 @@ services:
       glance.url: https://bazarr.74services.net
 
   cleanuparr:
-    image: ghcr.io/cleanuparr/cleanuparr:2.11.3@sha256:cdfeff21366be8a1018b90af9e98467f555ace2b738a5a50961546bdf673c1f5
+    image: ghcr.io/cleanuparr/cleanuparr:2.11.5@sha256:0280612b25c544389bd48e9c2ee638f5c64b4ee64d9670c43dc4f83b398c7cb8
     restart: unless-stopped
     environment:
       PUID: 1000
@@ -286,7 +286,7 @@ services:
       glance.url: https://seerr.74services.net
 
   bindery:
-    image: ghcr.io/vavallee/bindery:latest@sha256:6f07142bec247e27bcbfb764e3f10068f13ba80a879791e3119550e062fd247a
+    image: ghcr.io/vavallee/bindery:latest@sha256:9a8f4744afb360dc1702db8fba144fde5251b045eb216e4588cad94ed608f6ca
     user: 1000:1000
     networks:
       - traefik
