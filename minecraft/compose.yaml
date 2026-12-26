@@ -2,9 +2,10 @@ services:
   router:
     image: itzg/mc-router:1.58.8@sha256:86b50fb5d55d4c2386414e1a3579e96c0a3d162415c43a37317bd12357855ef4
     restart: unless-stopped
-    command: "-debug -in-docker"
+    command: "-debug -in-docker -auto-scale-up -auto-scale-down -auto-scale-down-after=2h"
     environment:
       DOCKER_SOCKET: tcp://docker-socket-proxy:2375
+      AUTO_SCALE_ASLEEP_MOTD: "Server is asleep. Join to wake it up!"
     ports:
       - 25565:25565
     networks:
