@@ -31,6 +31,8 @@ services:
   prometheus:
     image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
     restart: unless-stopped
+    command:
+      - --web.enable-admin-api
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - /mnt/docker-data/monitoring/prometheus-data:/prometheus
