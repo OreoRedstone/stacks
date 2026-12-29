@@ -39,7 +39,7 @@ services:
       glance.name: All the Mods 8
       glance.category: Gaming
   atm10:
-    image: itzg/minecraft-server:2025.10.5-java21-alpine@sha256:0ee2b6b5c53b8dbd5c4c5fe99bacd7200a66ee9b6f0a70179a9974e3a3609f75
+    image: itzg/minecraft-server:2026.12.2-java21-alpine@sha256:3cb862142ff0531daaf3a737e3fb719aded7935929b67f85af50853021fd1f6f
     restart: unless-stopped
     user: 0:0
     environment:
