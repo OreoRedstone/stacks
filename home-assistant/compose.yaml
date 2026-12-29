@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/home-assistant/home-assistant:2026.10@sha256:23f4dfbb69ce76315dbc4de7915504f1c2dcecd7ca2648113a493a385972e133 
+    image: ghcr.io/home-assistant/home-assistant:2026.12@sha256:c3df3045f5b54ba0d889fe0f584284fb0c0feb249e2cfd93c1908e831d6cbfea 
     volumes:
       - /mnt/docker-data/home-assistant/config:/config
       - /etc/localtime:/etc/localtime:ro
