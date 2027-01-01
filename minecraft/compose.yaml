@@ -140,6 +140,27 @@ services:
         glance.parent: mc-router
         glance.name: DeceasedCraft
         glance.category: Gaming
+  deceased-craft-5.11:
+      image: itzg/minecraft-server:2026.11.1-java21-alpine@sha256:3890f792a7f8907d3e354e9dfadbad32a50acb20c4b373b677565cc4d942d6c2
+      restart: unless-stopped
+      environment:
+        EULA: "TRUE"
+        MOTD: Running %MODPACK_NAME% version %MODPACK_VERSION%
+        TYPE: AUTO_CURSEFORGE
+        CF_API_KEY: ${CF_API_KEY}
+        CF_SLUG: deceasedcraft
+        CF_FILENAME_MATCHER: 5.11.24a
+        INIT_MEMORY: 1G
+        MAX_MEMORY: 12G
+      volumes:
+        - /mnt/docker-data/minecraft/deceased-craft-5.11:/data
+        - /mnt/nas/backups/minecraft/deceased-craft-5.11:/backups
+      labels:
+        mc-router.host: deceased-craft-5.11.play.74services.net
+        homelab.canonical-route: tcp://deceased-craft.play.74services.net:25565
+        glance.parent: mc-router
+        glance.name: DeceasedCraft5.11
+        glance.category: Gaming
 
 networks:
   docker-socket-proxy:
