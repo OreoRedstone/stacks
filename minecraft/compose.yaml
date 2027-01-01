@@ -155,6 +155,7 @@ services:
       volumes:
         - /mnt/docker-data/minecraft/deceased-craft-5.11:/data
         - /mnt/nas/backups/minecraft/deceased-craft-5.11:/backups
+        - ./deceased-craft-5.11-downloads:/downloads:ro
       labels:
         mc-router.host: deceased-craft-5.11.play.74services.net
         homelab.canonical-route: tcp://deceased-craft.play.74services.net:25565
