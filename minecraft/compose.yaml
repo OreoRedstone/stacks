@@ -151,6 +151,7 @@ services:
         CF_SLUG: deceasedcraft
         CF_FILENAME_MATCHER: 5.11.24a
         CF_EXCLUDE_MODS: hold-my-items-refoxed
+        CF_FORCE_INCLUDE_MODS: "1284599,1223529,1219053"
         CF_FORCE_SYNCHRONIZE: "true"
         INIT_MEMORY: 1G
         MAX_MEMORY: 12G
