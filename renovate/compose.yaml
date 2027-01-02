@@ -2,7 +2,7 @@ services:
   renovate:
     # Keep this as an exact release tag. Pin the digest after selecting the
     # version you want to run in production.
-    image: renovate/renovate:44.64.0@sha256:4912c3b8d0b09e157e6e8045fa7c45c3355b13ea717b0772fdca9eaa0fc422cf
+    image: renovate/renovate:45.61.2@sha256:84115b8d7dd960d39105d958f1f765e0cd55fb9fd235a37f683e1021ea89075f
     restart: unless-stopped
     environment:
       RENOVATE_PLATFORM: github
